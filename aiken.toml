@@ -1,0 +1,11 @@
+name = "cardanochest/cardano-quantum-canary"
+version = "0.0.0"
+compiler = "v1.1.21"
+plutus = "v3"
+license = "Apache-2.0"
+description = "A quantum canary for Cardano: a bounty locked to a secp256k1 key nobody holds, and a script whose Ed25519 path closes once the canary is claimed"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "v3.1.0"
+source = "github"
