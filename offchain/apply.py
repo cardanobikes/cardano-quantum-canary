@@ -6,13 +6,13 @@ import pqv
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-NUMS = bytes.fromhex("18546283d8ad315c3e13b88ec4da971d8a282880dbfb19162cd5bebfffe8d0cc")
-TEST = bytes.fromhex("8203cac73b1c82b9f2626a1edef1fe50fa8015f7acbd02ad387896aff5c14c22")
+NUMS = bytes.fromhex("dd842e594dc4b93c4c1db24a649cc3fac319c9e9fee2a950caada56430bb1695")   # BIKES/quantum-canary/v2/nums
+TEST = bytes.fromhex("ca56a8a70eb5e406ee8eff7ffd6160e31259eeecbf331ea51f9207bee877bd64")
 # Seeds: plain UTxOs of this chat's funding key (no reference scripts on them).
-SEEDS = {"canary-real": (bytes.fromhex("00f91638a6f7b90f677ed679237ade38b7da0a79b6f2d849f975edb44dd3bce9"), 2),
-         "canary-test": (bytes.fromhex("d972bb9da1fffb9ca5a68b7e702eb763b1754b7396543cdbf62813ec538e2d2d"), 0)}
+SEEDS = {"canary-real": (bytes.fromhex("12ffe7910ae5863ea5f7540ea20410178b43066547e1a5cd0e35a2e7a9ff5e56"), 5),
+         "canary-test": (bytes.fromhex("03501328c06656e1056e14aa67cf4bb87d42d5ccdb8aadd7aa3891caf0fef653"), 0)}
 OWNER = bytes.fromhex("abeb57c070befd1861a8208c7d8d90f6bad57d6c6efdf7845fb3dd37")
-PQ = bytes.fromhex("aa5b37dab4200b89e490871ca31910868bc26efb18fbe4884a3eb0e0")   # SLH-DSA wallet v1 on preprod
+PQ = bytes.fromhex("91ededb06a855f3975133203409fd766b2bcce8b1213d581696b4e54")   # SLH-DSA wallet v3 (BIKES) on preprod
 
 
 def apply(module, params):

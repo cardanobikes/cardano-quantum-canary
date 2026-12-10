@@ -6,14 +6,14 @@
                                            TEST key; writes the redeemer (64-byte signature) as CBOR to OUT
   python3 cn.py verify TX REF RFILE        recompute the claim message from TX and check the signature in RFILE
   python3 cn.py message TX REF             print the claim message for TX
-The message is blake2b_256("cardanochest/quantum-canary/v1" || serialise([REF]) || serialise(outputs)),
+The message is blake2b_256("BIKES/quantum-canary/v2" || serialise([REF]) || serialise(outputs)),
 as validators/canary.ak computes it. The outputs are signed, so a copied signature can't move the bounty."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bip340, pqv
 
-DOMAIN = b"cardanochest/quantum-canary/v1"
+DOMAIN = b"BIKES/quantum-canary/v2"
 KEY = os.path.join(HERE, "keys", "test.sk")
 
 

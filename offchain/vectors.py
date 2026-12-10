@@ -5,8 +5,8 @@ import hashlib, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import bip340, pqv
 
-DOMAIN = b"cardanochest/quantum-canary/v1"
-sk = hashlib.sha256(b"cardanochest quantum canary TEST key, not for use").digest()
+DOMAIN = b"BIKES/quantum-canary/v2"
+sk = hashlib.sha256(b"BIKES quantum canary TEST key, not for use").digest()
 pk = bip340.pubkey(sk)
 ref = (b"\xaa" * 32, 0)
 payout = {0: bytes([0x60]) + b"\xcc" * 28, 1: 5_000_000}

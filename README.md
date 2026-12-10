@@ -2,20 +2,46 @@
 
 A quantum canary for Cardano, and a script whose cheap Ed25519 path closes once the canary is claimed.
 
-- **The canary** is a UTxO holding a bounty and a one-off token. Only a BIP-340 Schnorr signature under its secp256k1 key can spend it. For the real canary that key is a nothing-up-my-sleeve point, the first SHA-256 of `cardanochest/quantum-canary/v1/nums || counter` that lies on the curve, so nobody holds its private key. Claiming it means solving a discrete logarithm, which is what a large quantum computer would do first.
+- **The canary** is a UTxO holding a bounty and a one-off token. Only a BIP-340 Schnorr signature under its secp256k1 key can spend it. For the real canary that key is a nothing-up-my-sleeve point, the first SHA-256 of `BIKES/quantum-canary/v2/nums || counter` that lies on the curve, so nobody holds its private key. Claiming it means solving a discrete logarithm, which is what a large quantum computer would do first.
 - **The token** is minted once (by spending a seed UTxO), straight into the canary's address, and any spend from that address has to burn it. So it can never leave: while a transaction can show it as a reference input, the canary is unclaimed.
 - **The gate** (`validators/gate.ak`) is a script with two ways to spend:
   - **Ed25519:** the owner signs and a reference input shows the canary's token. About 0.215 ADA per spend on preprod.
-  - **Post-quantum:** the transaction also spends from a post-quantum wallet (here the SLH-DSA wallet), whose own script checks a signature over every input and output. About 0.92 ADA.
+  - **Post-quantum:** the transaction also spends from a post-quantum wallet (here the SLH-DSA wallet's v3, the BIKES wallet), whose own script checks a signature over every input and output. About 0.92 ADA.
 
   After a claim the Ed25519 path is gone for good and only the post-quantum path works.
 
 Unaudited. Preprod only.
 
 ## The claim message
-`blake2b_256("cardanochest/quantum-canary/v1" || serialiseData([canary UTxO reference]) || serialiseData(outputs))`, the same shape as the cardanobikes wallets' intent. Signing the outputs means a signature copied from the mempool can't send the bounty anywhere else.
+`blake2b_256("BIKES/quantum-canary/v2" || serialiseData([canary UTxO reference]) || serialiseData(outputs))`, the same shape as the cardanobikes wallets' intent. Signing the outputs means a signature copied from the mempool can't send the bounty anywhere else.
 
-## Ran on preprod (9 Dec 2026, blocks 5,510,253–5,510,259)
+## Ran on preprod: v2, the BIKES canary (10 Dec 2026, blocks 5,513,500–5,513,514)
+
+v2 is v1 with the BIKES tags: the claim message's `BIKES/quantum-canary/v2` and the nothing-up-my-sleeve key's `BIKES/quantum-canary/v2/nums` (counter 1, key `dd842e594dc4b93c4c1db24a649cc3fac319c9e9fee2a950caada56430bb1695`). The gate is unchanged; its post-quantum path is now the SLH-DSA wallet's v3. [Koios](https://preprod.koios.rest) reports every script as valid.
+
+| Step | Transaction | Fee (tADA) | Scripts (CPU / memory) |
+|---|---|---|---|
+| Mint both canaries' tokens: real (NUMS key, 10 tADA) and TEST (known key, 5 tADA); fund the gates and an SLH-DSA v3 wallet UTxO | [1b057c27…](https://preprod.cardanoscan.io/transaction/1b057c2797508ae6794f9b7b1924f09b79d0c96694f4cabbc09ef185bacfb46c) | 0.2891 | two mints |
+| Gate, Ed25519 path, real canary as reference input | [8b3ff9b3…](https://preprod.cardanoscan.io/transaction/8b3ff9b3a0226bd34a2649296dbb97317dd9c63a97fa217d141aaccb2f67c4e6) | 0.2152 | |
+| Gate (TEST canary), Ed25519 path | [314b719b…](https://preprod.cardanoscan.io/transaction/314b719b477312564a249c1fac7558e4ccb6bb24a2f3d942b5b0e7ef316bf728) | 0.2152 | |
+| Claim the TEST canary: Schnorr signature, token burned | [1b7d2304…](https://preprod.cardanoscan.io/transaction/1b7d23043f6d72b1a41325c0e8732d4f721400450656f8c0595aba4a8f5653e5) | 0.2243 | spend 78.86M / 48.7K (8,498); burn 7.75M / 27.4K (2,142) |
+| Gate (TEST canary), Ed25519 path again | not built: the claimed canary is no longer in the UTxO set, and without it the gate script fails | | |
+| Gate (TEST canary), post-quantum path with an SLH-DSA v3 wallet input | [849fca43…](https://preprod.cardanoscan.io/transaction/849fca43f2c9e0280bb517a066097c034265fd4d887f20659316e0882a6e9353) | 0.9303 | gate 13.04M / 34.3K (2,919); SLH-DSA v3 2.09B / 2.80M (311,903) |
+
+The real v2 canary (`1b057c27…#0`, 10 tADA and its token) stays on chain.
+
+| Script | Hash | Address (preprod) |
+|---|---|---|
+| canary, real (NUMS key `dd842e59…`) | 742cfbac4a859e04bb4cd2e5addc7118aca64efd603227151c84145c | addr_test1wp6ze7avf2zeup9mfnfwttwuwyv2efjwl4sryfc4rjzpghq5h6rdg |
+| canary, TEST (claimed) | a11189553e974a7222e0c7332f652e57c46557801ef65eddf1c7520a | addr_test1wzs3rz2486t55u3zurrnxtm99etuge2hsq00vhka78r4yzsrkm29t |
+| gate on the real canary | 1b4518c1b3227b0b83650903f1e825f654f8f2df0641c2c8706a8158 | addr_test1wqd52xxpkv38kzurv5ys8u0gyhm9f78jmuryrskgwp4gzkq4lk3z9 |
+| gate on the TEST canary | 1c593254be8d428f4f75d2971f9da190115b03b8e11c88286c008924 | addr_test1wqw9jvj5h6x59r60whffw8ua5xgpzkcrhrs3ezpgdsqgjfqg7pzm6 |
+
+The gate's parameters: owner `abeb57c0…`, its canary's policy, and the SLH-DSA v3 wallet's hash `91ededb0…`. `preprod/` holds the v2 scripts; v1's are `preprod/v1-*`. The post-quantum spend was built with `cw3.py gate-pq` in [post-quantum-cardano/preprod](https://github.com/cardanobikes/post-quantum-cardano/tree/main/preprod).
+
+## Ran on preprod: v1 (9 Dec 2026, blocks 5,510,253–5,510,259)
+
+v1 used the tags `cardanochest/quantum-canary/v1` and `cardanochest/quantum-canary/v1/nums`, and the SLH-DSA wallet's v1 for the post-quantum path.
 
 | Step | Transaction | Fee (tADA) | Scripts (CPU / memory) |
 |---|---|---|---|
@@ -35,7 +61,7 @@ The real canary (`c8e8eb2e…#0`, 10 tADA and its token) stays on chain.
 | gate on the real canary | 457e4acf879e5785910d281fe874c59d0a2378d689d3d82cdccb4db8 | addr_test1wpzhujk0s7090pv3p55pl6r5ckws5gmc66ya8kpvmn95mwqnulvw4 |
 | gate on the TEST canary | bf452156c8c3d31a812b76d4b650ebf15f08616f090b51ac0a65c206 | addr_test1wzl52g2kerpaxx5p9dmdfdjsa0c47zrpduysk5dvpfjuypsy477cl |
 
-Scripts: 853 bytes (canary, with key and seed) and 557 bytes (gate, with owner, canary policy and the SLH-DSA wallet's hash `aa5b37da…`). `preprod/` holds them and the commands.
+Scripts: 853 bytes (canary, with key and seed) and 557 bytes (gate, with owner, canary policy and the SLH-DSA wallet's hash `aa5b37da…`). `preprod/v1-*` holds them.
 
 ## Checks
 - `aiken check`: 19 tests. The claim message computed off chain (`offchain/pqv.py`) equals the script's; a TEST signature from `offchain/bip340.py` passes the Plutus builtin; a claim without the burn, a copied signature with other outputs, a signature for another UTxO, the TEST signature against the NUMS key, minting without the seed, to another address, twice or under another name are all refused; the gate refuses a missing canary, a fake canary token and a missing owner, and takes the post-quantum path.

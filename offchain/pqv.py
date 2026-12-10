@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pqv.py: off-chain helper for cardano-pq-vault v3 (github.com/cardanobikes/cardano-pq-vault).
+"""pqv.py: off-chain helper for cardano-pq-vault v4 (github.com/cardanobikes/cardano-pq-vault).
 
 Python 3.8+, standard library only. Works with cardano-cli transaction files.
 
@@ -20,15 +20,15 @@ keys/used-N and refuses a different one. Asking again for the same intent return
 signature, which is what a resubmission needs. If a signed transaction never left this machine,
 `sign N TX OUT --discard-unsubmitted` replaces the record.
 
-The intent is blake2b_256("cardanochest/pq-vault/v3" || serialiseData(input references) ||
+The intent is blake2b_256("BIKES/pq-vault/v4" || serialiseData(input references) ||
 serialiseData(outputs)), with inputs in the ledger's order and outputs as Plutus V3 TxInfo sees
 them. The Plutus Data encoder is from cardanobikes/cardano-falcon-wallet (offchain/pdata.py).
 Outputs carrying native tokens are refused rather than guessed at.
 """
 import hashlib, json, os, sys
 
-DOMAIN = b"cardanochest/pq-vault/v3"
-VAULT_HASH = bytes.fromhex("f317a62e9e56d56271ce08b78a5aee44bfbe58c6382429231dbeec3a")
+DOMAIN = b"BIKES/pq-vault/v4"
+VAULT_HASH = bytes.fromhex("b80c5a08d415dcf8869491bfa27888a50b3dd299a5ba2c3877788ca5")
 S = 640                     # required digit sum of the message digest (aiken-wots-c v10)
 REDEEMER_LEN = 48 + 2080    # pk || signature
 KEYDIR = os.environ.get("PQV_KEYS", "keys")
@@ -316,7 +316,7 @@ def master_seed():
     return m
 
 def secret_key(n):
-    seed = H(master_seed() + b"cardanochest/pq-vault/key" + n.to_bytes(4, "big"))
+    seed = H(master_seed() + b"BIKES/pq-vault/key" + n.to_bytes(4, "big"))
     return H(seed + b"I")[:16], [H(seed + bytes([i])) for i in range(64)]
 
 def describe(refs, outs):

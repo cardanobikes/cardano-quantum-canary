@@ -1,5 +1,7 @@
 # Preprod run, 9 Dec 2026
 
+**v2 (10 December 2026)** ran the same steps with the v2 scripts in this directory (`scripts.json`), from `~/preprod/bikes/canary2` on the same node: `v2-setup-ed.sh` (setup with an extra 30 tADA output to the SLH-DSA v3 wallet, then both Ed25519 gate spends) and `v2-claim.sh` (the claim, then the two failed gate builds). The post-quantum gate spend was built with `cw3.py gate-pq` in post-quantum-cardano/preprod. The text below is the v1 run of 9 December; its scripts are `v1-*`.
+
 On nate-7090-2, in `~/preprod/canary`, against the `cardano-node-preprod` node. Funding and collateral: the classical key in `../pqv/payment.*`. Gate owner: `keys/owner.*` (Ed25519, hash `abeb57c070befd1861a8208c7d8d90f6bad57d6c6efdf7845fb3dd37`). TEST canary secret: `keys/test.sk` (32 bytes, mode 600; TEST key `8203cac73b1c82b9f2626a1edef1fe50fa8015f7acbd02ad387896aff5c14c22`).
 
 Seeds (plain UTxOs of the funding key): real canary `00f91638a6f7b90f677ed679237ade38b7da0a79b6f2d849f975edb44dd3bce9#2`, TEST canary `d972bb9da1fffb9ca5a68b7e702eb763b1754b7396543cdbf62813ec538e2d2d#0`. `offchain/apply.py` applies them with `aiken blueprint apply`.

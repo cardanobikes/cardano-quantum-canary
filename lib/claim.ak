@@ -6,7 +6,7 @@ use aiken/primitive/bytearray
 use cardano/transaction.{Output, OutputReference}
 
 /// Domain tag, so a canary signature can't be reused for anything else.
-pub const domain = "cardanochest/quantum-canary/v1"
+pub const domain = "BIKES/quantum-canary/v2"
 
 /// A claim signs the canary UTxO it spends and every output of the transaction, so a copied
 /// signature can't send the bounty anywhere else. Same shape as the cardanobikes wallets'

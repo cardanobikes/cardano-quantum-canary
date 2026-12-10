@@ -1,0 +1,18 @@
+{
+ "canary-real": {
+  "hash": "eef02425cb2081a61236dec7cd82eff4e413e118fc304b1d42104d13",
+  "address": "addr_test1wrh0qfp9evsgrfsjxm0v0nvzal6wgylprr7rqjcagggy6ycg50w37"
+ },
+ "canary-test": {
+  "hash": "9bd3b300ceb9be1567ce0e0dd0b026b9392d9738731c55acbfe1f054",
+  "address": "addr_test1wzda8vcqe6umu9t8ec8qm59sy6unjtvh8pe3c4dvhlslq4qfs0hez"
+ },
+ "gate-real": {
+  "hash": "457e4acf879e5785910d281fe874c59d0a2378d689d3d82cdccb4db8",
+  "address": "addr_test1wpzhujk0s7090pv3p55pl6r5ckws5gmc66ya8kpvmn95mwqnulvw4"
+ },
+ "gate-test": {
+  "hash": "bf452156c8c3d31a812b76d4b650ebf15f08616f090b51ac0a65c206",
+  "address": "addr_test1wzl52g2kerpaxx5p9dmdfdjsa0c47zrpduysk5dvpfjuypsy477cl"
+ }
+}
