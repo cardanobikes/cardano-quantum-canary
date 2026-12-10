@@ -1,6 +1,6 @@
 {
   "preamble": {
-    "title": "cardanochest/cardano-quantum-canary",
+    "title": "cardanobikes/cardano-quantum-canary",
     "description": "A quantum canary for Cardano: a bounty locked to a secp256k1 key nobody holds, and a script whose Ed25519 path closes once the canary is claimed",
     "version": "0.0.0",
     "plutusVersion": "v3",

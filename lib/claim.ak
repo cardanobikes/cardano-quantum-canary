@@ -9,7 +9,7 @@ use cardano/transaction.{Output, OutputReference}
 pub const domain = "cardanochest/quantum-canary/v1"
 
 /// A claim signs the canary UTxO it spends and every output of the transaction, so a copied
-/// signature can't send the bounty anywhere else. Same shape as the cardanochest wallets'
+/// signature can't send the bounty anywhere else. Same shape as the cardanobikes wallets'
 /// intent (blake2b_256(domain || serialise(input refs) || serialise(outputs))), with only the
 /// canary's own reference in the list.
 pub fn claim_message(
