@@ -13,7 +13,7 @@ A quantum canary for Cardano, and a script whose cheap Ed25519 path closes once 
 Unaudited. Preprod only.
 
 ## The claim message
-`blake2b_256("cardanochest/quantum-canary/v1" || serialiseData([canary UTxO reference]) || serialiseData(outputs))`, the same shape as the cardanochest wallets' intent. Signing the outputs means a signature copied from the mempool can't send the bounty anywhere else.
+`blake2b_256("cardanochest/quantum-canary/v1" || serialiseData([canary UTxO reference]) || serialiseData(outputs))`, the same shape as the cardanobikes wallets' intent. Signing the outputs means a signature copied from the mempool can't send the bounty anywhere else.
 
 ## Ran on preprod (9 Dec 2026, blocks 5,510,253–5,510,259)
 
@@ -57,9 +57,9 @@ Scripts: 853 bytes (canary, with key and seed) and 557 bytes (gate, with owner, 
 ## Credits
 - Prior art for quantum canaries and bounties: arXiv 2303.06754 (appendix D), arXiv 2601.05534 (Ethereum trigger contract), QCAP (eprint 2026/618), the bitcoindev "Weak Quantum Bounty Ceremony" thread (May 2026), Project Eleven's bounty.
 - BIP-340 (Schnorr signatures for secp256k1) and BIP-341's unspendable-key construction, which the NUMS key follows; CIP-49 for the secp256k1 builtins in Plutus.
-- The post-quantum path uses cardanochest's cardano-slh-dsa-wallet (cardanochest's plutus-slh-dsa verifier from the improve.blue challenge).
+- The post-quantum path uses cardanobikes' cardano-slh-dsa-wallet (cardanobikes' plutus-slh-dsa verifier from the improve.blue challenge).
 - Aiken and its stdlib; coincurve / libsecp256k1 for the cross-check.
-- As in the other cardanochest repos: HarmonicLabs (winternitz-vault), Ryun1 and improve.blue.
+- As in the other cardanobikes repos: HarmonicLabs (winternitz-vault), Ryun1 and improve.blue.
 - Built with Claude (Anthropic).
 
 Apache-2.0.
