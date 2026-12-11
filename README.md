@@ -10,6 +10,8 @@ A quantum canary for Cardano, and a script whose cheap Ed25519 path closes once 
 
   After a claim the Ed25519 path is gone for good and only the post-quantum path works.
 
+- **A wallet gated on it:** [cardano-lms-wallet](https://github.com/cardanobikes/cardano-lms-wallet#v4-gated-on-the-quantum-canary)'s v4 builds the same Ed25519 path into the wallet itself, gated on this canary (v2, real). On preprod a payment on that path cost 0.241 tADA against 0.470 on the wallet's LMS path (11 December 2026).
+
 Unaudited. Preprod only.
 
 ## The claim message
