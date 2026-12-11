@@ -12,6 +12,7 @@ A quantum canary for Cardano, and a script whose cheap Ed25519 path closes once 
 
 - **A wallet gated on it:** [cardano-lms-wallet](https://github.com/cardanobikes/cardano-lms-wallet#v4-gated-on-the-quantum-canary)'s v4 builds the same Ed25519 path into the wallet itself, gated on this canary (v2, real). On preprod a payment on that path cost 0.241 tADA against 0.470 on the wallet's LMS path (11 December 2026).
 - **And another:** [cardano-slh-dsa-wallet](https://github.com/cardanobikes/cardano-slh-dsa-wallet#v4-gated-on-the-quantum-canary)'s v4, the same way: 0.243 tADA on the Ed25519 path against 0.910 on the SLH-DSA path (11 December 2026).
+- **And another:** [cardano-falcon-wallet](https://github.com/cardanobikes/cardano-falcon-wallet#v4-gated-on-the-quantum-canary)'s v4: 0.268 tADA on the Ed25519 path against 1.019 on the Falcon path (11 December 2026).
 
 Unaudited. Preprod only.
 
