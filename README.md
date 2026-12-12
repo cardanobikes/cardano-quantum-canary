@@ -13,6 +13,8 @@ A quantum canary for Cardano, and a script whose cheap Ed25519 path closes once 
 - **A wallet gated on it:** [cardano-lms-wallet](https://github.com/cardanobikes/cardano-lms-wallet#v4-gated-on-the-quantum-canary)'s v4 builds the same Ed25519 path into the wallet itself, gated on this canary (v2, real). On preprod a payment on that path cost 0.241 tADA against 0.470 on the wallet's LMS path (11 December 2026).
 - **And another:** [cardano-slh-dsa-wallet](https://github.com/cardanobikes/cardano-slh-dsa-wallet#v4-gated-on-the-quantum-canary)'s v4, the same way: 0.243 tADA on the Ed25519 path against 0.910 on the SLH-DSA path (11 December 2026).
 - **And another:** [cardano-falcon-wallet](https://github.com/cardanobikes/cardano-falcon-wallet#v4-gated-on-the-quantum-canary)'s v4: 0.268 tADA on the Ed25519 path against 1.019 on the Falcon path (11 December 2026).
+- **A passkey wallet:** [cardano-passkey-wallet](https://github.com/cardanobikes/cardano-passkey-wallet#v4-gated-on-the-quantum-canary-with-a-post-quantum-recovery-key)'s v4 puts its P-256 passkey path behind this canary and adds a WOTS+C recovery key, which works after a claim. On preprod a passkey payment cost 0.714 tADA and the recovery sweep 0.474 (11 December 2026).
+- **And the vault:** [cardano-pq-vault](https://github.com/cardanobikes/cardano-pq-vault)'s v5 gates its owner-key `Classic` path on this canary. On preprod that path cost 0.223 tADA against 0.397 on the WOTS+C path (11 December 2026).
 
 Unaudited. Preprod only.
 
